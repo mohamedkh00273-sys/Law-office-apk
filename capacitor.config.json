@@ -1,0 +1,6 @@
+{
+  "appId": "com.lawoffice.app",
+  "appName": "مكتب المحاماة",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

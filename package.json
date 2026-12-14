@@ -1,0 +1,25 @@
+{
+  "name": "law-office-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تطبيق إدارة مكتب محاماة (أندرويد) - Capacitor",
+  "scripts": {
+    "prepare-web": "node scripts/prepare.js",
+    "test": "node test/logic.test.js && node test/ui.test.js",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/filesystem": "^6.0.1",
+    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/share": "^6.0.2",
+    "@fontsource/cairo": "^5.0.0",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
