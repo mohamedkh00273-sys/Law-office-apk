@@ -18,67 +18,53 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      # 1. Download project
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: npm
 
-      # 3. Setup Java
-      - name: Setup Java JDK 17
+      - name: Setup Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
 
-      # 4. Install project dependencies
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      # 5. Run tests without blocking APK build
       - name: Run logic tests
         continue-on-error: true
         run: npm test
 
-      # 6. Prepare libraries and fonts
       - name: Prepare application files
         run: |
           if [ -f scripts/prepare.js ]; then
             node scripts/prepare.js
           else
-            echo "No prepare.js found - skipping preparation."
+            echo "prepare.js not found - skipping."
           fi
 
-      # 7. Verify Capacitor
       - name: Check Capacitor
         run: npx cap --version
 
-      # 8. Create Android project if needed
       - name: Create Android project
         run: |
           if [ ! -d android ]; then
             npx cap add android
-          else
-            echo "Android project already exists."
           fi
 
-      # 9. Sync assets and plugins
       - name: Sync Android project
         run: npx cap sync android
 
-      # 10. Build APK
-      - name: Build Debug APK
+      - name: Build APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
 
-      # 11. Upload APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
